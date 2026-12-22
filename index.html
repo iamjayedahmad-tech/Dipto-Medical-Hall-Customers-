@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102d27">
+<meta name="description" content="Dipto Medical Hall patient and prescription manager">
+<link rel="manifest" href="./manifest.json">
+<title>Dipto Medical Hall</title>
+<style>
+:root{--bg:#f3f6f4;--card:#fff;--ink:#172b25;--muted:#718078;--line:#e5ece8;--green:#176b50;--green2:#e6f4ed;--gold:#a87518;--red:#b64040;--shadow:0 10px 30px rgba(22,55,42,.08);--radius:20px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:760px;margin:auto;min-height:100dvh;padding-bottom:90px}
+.top{background:linear-gradient(135deg,#102d27,#1b6048);color:#fff;padding:22px 18px 25px;border-radius:0 0 28px 28px;box-shadow:var(--shadow)}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;border-radius:15px;background:#ffffff20;display:grid;place-items:center;font-size:23px}.brand h1{font-size:17px;margin:0;font-weight:750}.brand small{opacity:.72;font-size:11px}
+.top-actions{display:flex;gap:8px}.top-actions button{background:#ffffff1c;border:1px solid #ffffff30;color:white;border-radius:12px;padding:9px 11px}
+.greeting{margin:22px 0 4px;font-size:22px;font-weight:750}.sub{opacity:.75;font-size:13px}
+.content{padding:17px}.view{display:none}.view.active{display:block}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:-2px}.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:var(--shadow);text-align:left;color:var(--ink);min-height:105px}.stat .ico{font-size:20px}.stat strong{display:block;font-size:25px;margin:5px 0 0}.stat span{font-size:12px;color:var(--muted)}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:23px 0 12px}.section-head h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:12px}
+.btn{border:0;border-radius:13px;padding:11px 15px;background:var(--green);color:white;font-weight:650}.btn.secondary{background:var(--green2);color:var(--green)}.btn.ghost{background:#f0f4f1;color:#355148}.btn.danger{background:#fff0f0;color:var(--red)}.btn.small{padding:7px 10px;font-size:12px;border-radius:10px}
+.search{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:14px;background:#fff;outline:none;margin:12px 0}.search:focus,input:focus,textarea:focus,select:focus{border-color:#70a991;box-shadow:0 0 0 3px #176b5015}
+.patient-list{display:grid;gap:10px}.patient{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow);cursor:pointer}.avatar{width:49px;height:49px;border-radius:16px;object-fit:cover;background:#e9f1ed;display:grid;place-items:center;font-size:20px;color:var(--green);flex:none}.patient-main{min-width:0;flex:1}.patient-main strong{display:block;font-size:15px}.patient-main small{color:var(--muted);font-size:12px}.chev{color:#93a49b;font-size:22px}
+.empty{padding:28px 15px;text-align:center;color:var(--muted);background:white;border:1px dashed #cbd8d0;border-radius:18px}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(760px,100%);background:#fffffff0;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 7px calc(9px + env(safe-area-inset-bottom));z-index:10}.nav{border:0;background:none;color:#829087;display:grid;gap:3px;justify-items:center;font-size:10px;padding:4px 13px}.nav b{font-size:19px;font-weight:500}.nav.active{color:var(--green);font-weight:750}
+.toolbar{display:flex;align-items:center;gap:10px;margin:4px 0 18px}.toolbar h2{margin:0;font-size:19px;flex:1}.back{border:0;background:#e8efeb;color:#21483a;border-radius:12px;width:39px;height:39px;font-size:20px}
+.profile-head{background:white;border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;gap:13px;align-items:center;box-shadow:var(--shadow)}.profile-head .avatar{width:65px;height:65px;border-radius:19px}.profile-info{flex:1;min-width:0}.profile-info h2{margin:0 0 4px;font-size:19px}.profile-info p{margin:2px 0;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.photo-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.rxbox{background:#fff;border:1px solid var(--line);border-radius:19px;padding:16px;margin:11px 0;box-shadow:var(--shadow)}.rx-title{font-family:Georgia,serif;font-size:23px;font-weight:bold;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dfe7e2;padding-bottom:9px;margin-bottom:5px}.med{padding:13px 0;border-bottom:1px dashed #dce5df}.med:last-child{border-bottom:0}.med-name{font-family:Georgia,serif;font-size:17px;font-weight:700}.med-sub{font-size:13px;margin:6px 0 3px;color:#45564e}.med-meta{font-size:12px;color:var(--muted);line-height:1.65}.med-actions{display:flex;gap:7px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap}.pill{display:inline-block;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:700;background:#eef3ef;color:#52645a}.pill.green{background:#e4f4eb;color:#176b50}.pill.amber{background:#fff3dc;color:#96650d}.pill.red{background:#fff0f0;color:#b64040}
+.progress{height:7px;background:#edf1ee;border-radius:20px;overflow:hidden;margin:7px 0}.progress i{height:100%;display:block;background:#4c9c75;border-radius:20px}
+.form-card{background:#fff;border:1px solid var(--line);border-radius:19px;padding:16px;box-shadow:var(--shadow);margin-bottom:12px}.form-card h3{font-size:16px;margin:0 0 13px}.field{margin:11px 0}.field label{display:block;font-size:12px;color:#56675e;margin-bottom:6px;font-weight:650}.field input,.field select,.field textarea{width:100%;border:1px solid #dce5df;border-radius:12px;padding:11px 12px;background:#fff;color:var(--ink);outline:none}.field textarea{min-height:75px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.checkrow{display:flex;gap:8px;align-items:center;font-size:13px}.preview{width:75px;height:75px;object-fit:cover;border-radius:13px;border:1px solid var(--line);display:none;margin-top:8px}
+.photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.photo-tile{border:1px dashed #b8c9bf;border-radius:14px;padding:12px;text-align:center;background:#f8fbf9}.photo-tile img{width:100%;height:100px;object-fit:cover;border-radius:9px;display:none;margin-bottom:7px}.photo-tile label{font-size:12px;color:var(--green);font-weight:700;display:block;cursor:pointer}.photo-tile input{display:none}
+.reminder{border-radius:15px;padding:12px;background:#fff6e6;border:1px solid #f3e1bd;color:#795615;font-size:13px;margin:9px 0}
+.modal-bg{position:fixed;inset:0;background:#10251f80;z-index:30;display:none;align-items:flex-end;justify-content:center;padding:12px}.modal-bg.show{display:flex}.modal{background:#fff;width:min(740px,100%);max-height:92dvh;overflow:auto;border-radius:24px 24px 18px 18px;padding:18px}.modal-head{display:flex;align-items:center;justify-content:space-between}.modal-head h2{font-size:18px;margin:0}.close{border:0;background:#eef3ef;border-radius:10px;width:34px;height:34px;font-size:20px}
+.lightbox{position:fixed;inset:0;background:#07120eeF;z-index:50;display:none;align-items:center;justify-content:center;padding:15px}.lightbox.show{display:flex}.lightbox img{max-width:100%;max-height:88dvh;object-fit:contain;border-radius:8px}.lightbox button{position:absolute;top:18px;right:18px}
+.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:#183b2f;color:#fff;padding:11px 16px;border-radius:13px;z-index:80;display:none;max-width:90%;font-size:13px}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}.stat{min-height:115px}.content{padding:22px}.top{padding:25px 24px 30px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="toprow"><div class="brand"><div class="logo">✚</div><div><h1>DIPTO MEDICAL HALL</h1><small>PATIENT & PRESCRIPTION MANAGER</small></div></div>
+ <div class="top-actions"><button id="installBtn" hidden>⬇ Install</button><button id="backupBtn" title="Backup">↥</button></div></div>
+ <div class="greeting" id="greeting">রোগীর যত্ন, আরও গোছানোভাবে</div><div class="sub">রোগী ও প্রেসক্রিপশনের হিসাব এক জায়গায়</div>
+</header>
+<main class="content">
+<section id="homeView" class="view active">
+ <div class="stats">
+  <button class="stat" data-filter="all"><div class="ico">👥</div><strong id="totalCount">০</strong><span>মোট রোগী</span></button>
+  <button class="stat" data-filter="ongoing"><div class="ico">🔄</div><strong id="ongoingCount">০</strong><span>চলবে ওষুধ</span></button>
+  <button class="stat" data-filter="tomorrow"><div class="ico">⏳</div><strong id="tomorrowCount">০</strong><span>আগামীকাল ওষুধ শেষ</span></button>
+  <button class="stat" data-filter="ended"><div class="ico">✓</div><strong id="endedCount">০</strong><span>শেষ হয়েছে</span></button>
+ </div>
+ <div class="section-head"><h2 id="listTitle">সাম্প্রতিক রোগী</h2><button class="btn small" id="addPatientTop">＋ রোগী যোগ</button></div>
+ <input class="search" id="homeSearch" placeholder="রোগীর নাম বা মোবাইল দিয়ে খুঁজুন">
+ <div class="patient-list" id="homePatients"></div>
+</section>
+<section id="patientsView" class="view">
+ <div class="section-head"><h2>সকল রোগী</h2><button class="btn small" id="addPatient2">＋ নতুন রোগী</button></div>
+ <input class="search" id="patientSearch" placeholder="নাম বা মোবাইল নম্বর খুঁজুন"><div class="patient-list" id="allPatients"></div>
+</section>
+<section id="profileView" class="view">
+ <div class="toolbar"><button class="back" id="profileBack">‹</button><h2>রোগীর প্রোফাইল</h2><button class="btn small secondary" id="editPatientBtn">Edit</button></div>
+ <div id="profileContent"></div>
+</section>
+<section id="remindersView" class="view">
+ <div class="toolbar"><button class="back" id="reminderBack">‹</button><h2 id="reminderTitle">ওষুধের তালিকা</h2></div><div id="reminderContent"></div>
+</section>
+<section id="trashView" class="view">
+ <div class="toolbar"><button class="back" id="trashBack">‹</button><h2>Delete Items</h2></div>
+ <p class="muted">ভুল করে Delete করা রোগী ও ওষুধ এখানে থাকবে। আইটেম Select করে Restore অথবা স্থায়ীভাবে Delete করুন।</p>
+ <div class="form-card" id="trashActions" style="display:none">
+  <label class="checkrow"><input type="checkbox" id="trashSelectAll"> সব Select করুন</label>
+  <div class="photo-actions"><button class="btn secondary" id="restoreSelected">↶ Restore Selected</button><button class="btn danger" id="deleteSelected">Permanently Delete Selected</button></div>
+ </div>
+ <div id="trashContent"></div>
+</section>
+<section id="settingsView" class="view">
+ <div class="toolbar"><h2>সেটিংস ও ব্যাকআপ</h2></div>
+ <div class="form-card"><h3>ডেটা ব্যাকআপ</h3><p class="muted">এই সংস্করণে তথ্য এই ফোনের এই ব্রাউজারে সংরক্ষিত হয়। নিয়মিত ব্যাকআপ ডাউনলোড করে রাখুন।</p><button class="btn" id="exportBtn">ব্যাকআপ ডাউনলোড</button> <label class="btn secondary" for="importFile">ব্যাকআপ ফিরিয়ে আনুন</label><input id="importFile" type="file" accept="application/json" hidden></div>
+ <div class="form-card"><h3>Delete Items</h3><p class="muted">ভুল করে ডিলিট করা রোগী বা ওষুধ এখানে পাবেন। প্রয়োজন হলে Restore করতে পারবেন।</p><button class="btn secondary" id="openTrashBtn">🗑 Delete Items <span id="trashCount"></span></button></div>
+ <div class="form-card"><h3>অ্যাপ ইনস্টল</h3><p class="muted">GitHub Pages-এ HTTPS চালু থাকলে এবং ব্রাউজার সমর্থন করলে Install অপশন পাওয়া যাবে।</p><button class="btn secondary" id="installSettings">Install App</button></div>
+ <div class="form-card" style="text-align:center"><h3 style="font-size:18px;letter-spacing:.4px">DIPTO MEDICAL HALL</h3><div style="font-weight:700;margin:5px 0">Patient &amp; Prescription Manager</div><p class="muted" style="margin:14px 0 4px">Developed &amp; Maintained By</p><strong>Jayed Ahmad</strong><p style="margin:7px 0"><a href="mailto:jayedahmad360@gmail.com" style="color:var(--green);text-decoration:none">✉ jayedahmad360@gmail.com</a></p></div>
+ <div class="form-card"><h3>গুরুত্বপূর্ণ</h3><p class="muted">ওষুধের নাম, মাত্রা ও সময়সূচি প্রেসক্রিপশন অনুযায়ী লিখুন। এই অ্যাপ কেবল আপনার দেওয়া তথ্যের ভিত্তিতে ট্যাবলেট ও দিন গণনা করে; চিকিৎসকের নির্দেশ পরিবর্তন করে না।</p></div>
+</section>
+</main>
+<nav class="bottom">
+ <button class="nav active" data-view="homeView"><b>⌂</b>হোম</button><button class="nav" data-view="patientsView"><b>♙</b>রোগী</button><button class="nav" id="navAdd"><b>＋</b>যোগ</button><button class="nav" data-view="settingsView"><b>⚙</b>সেটিংস</button>
+</nav>
+</div>
+<div class="modal-bg" id="modalBg"><div class="modal"><div class="modal-head"><h2 id="modalTitle">নতুন রোগী</h2><button class="close" id="modalClose">×</button></div><div id="modalBody"></div></div></div>
+<div class="lightbox" id="lightbox"><button class="close" id="lightClose">×</button><img id="lightImg" alt="ছবি"></div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='dipto_patient_manager_v2';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"patients":[]}'), currentPatient=null, currentFilter='all', deferredInstall=null;
+if(!Array.isArray(db.patients)) db.patients=[];
+if(!Array.isArray(db.trash)) db.trash=[];
+const $=id=>document.getElementById(id);
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(db));renderAll()};
+const today=()=>{let d=new Date();d.setHours(0,0,0,0);return d};
+const dateAdd=(d,n)=>{let x=new Date(d);x.setDate(x.getDate()+n);return x};
+const dateStr=d=>new Date(d).toLocaleDateString('bn-BD',{day:'numeric',month:'short',year:'numeric'});
+const dayCount=m=>Math.max(0,Math.ceil((Number(m.totalDays)||0)-(Number(m.consumedTabs)||0)/Math.max(.01,Number(m.perDay)||1)));
+function remainText(days){let mo=Math.floor(days/30),dy=days%30;return (mo?bn(mo)+' মাস ':'')+(dy?bn(dy)+' দিন':'')||'০ দিন'}
+function medStatus(m){if(m.kind==='ongoing')return 'ongoing';let r=dayCount(m);return r<=0?'ended':r===1?'tomorrow':'active'}
+function allMeds(){return db.patients.flatMap(p=>(p.meds||[]).map(m=>({...m,patientId:p.id,patientName:p.name})))}
+function patientHas(p,f){return (p.meds||[]).some(m=>f==='ongoing'?medStatus(m)==='ongoing':f==='tomorrow'?medStatus(m)==='tomorrow':f==='ended'?medStatus(m)==='ended':true)}
+function renderStats(){let meds=allMeds();$('totalCount').textContent=bn(db.patients.length);$('ongoingCount').textContent=bn(meds.filter(m=>medStatus(m)==='ongoing').length);$('tomorrowCount').textContent=bn(meds.filter(m=>medStatus(m)==='tomorrow').length);$('endedCount').textContent=bn(meds.filter(m=>medStatus(m)==='ended').length)}
+function avatar(p){return p.photo?`<img class="avatar" src="${p.photo}" alt="">`:`<div class="avatar">♙</div>`}
+function patientRow(p){return `<div class="patient" data-open="${p.id}">${avatar(p)}<div class="patient-main"><strong>${esc(p.name)}</strong><small>${esc(p.phone||'মোবাইল দেওয়া হয়নি')} · ${(p.meds||[]).length}টি ওষুধ</small></div><span class="chev">›</span></div>`}
+function renderList(el,filter='all',query=''){let list=db.patients.filter(p=>{let q=query.toLowerCase();let match=!q||p.name.toLowerCase().includes(q)||(p.phone||'').includes(q);return match&&(filter==='all'||patientHas(p,filter))});$(el).innerHTML=list.length?list.map(patientRow).join(''):'<div class="empty">এখানে কোনো রোগী পাওয়া যায়নি</div>'}
+function renderAll(){renderStats();if($('trashCount'))$('trashCount').textContent=(db.trash||[]).length?'('+bn(db.trash.length)+')':'';renderList('homePatients',currentFilter,$('homeSearch').value);renderList('allPatients','all',$('patientSearch').value);if(currentPatient&&db.patients.some(p=>p.id===currentPatient))renderProfile(currentPatient)}
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.view===id));if(id==='homeView')renderList('homePatients',currentFilter,$('homeSearch').value)}
+function openPatient(id){currentPatient=id;renderProfile(id);showView('profileView');history.pushState({view:'profileView',patient:id},'','#patient-'+id)}
+function openPhoto(src){$('lightImg').src=src;$('lightbox').classList.add('show')}
+function renderProfile(id){let p=db.patients.find(x=>x.id===id);if(!p)return;currentPatient=id;
+let meds=(p.meds||[]).map((m,i)=>{let status=medStatus(m),r=dayCount(m),daily=Number(m.perDay)||1;let badge=status==='ongoing'?'<span class="pill green">চলবে</span>':status==='ended'?'<span class="pill red">শেষ হয়েছে</span>':status==='tomorrow'?'<span class="pill amber">আগামীকাল শেষ</span>':`<span class="pill green">বাকি ${remainText(r)}</span>`;
+let qty=Number(m.consumedTabs)||0;let pct=m.kind==='ongoing'?0:Math.min(100,Math.round((m.totalDays-r)/Math.max(1,m.totalDays)*100));
+return `<div class="med"><div class="med-name">${i+1}. ${esc(m.name)}${m.strength?' · '+esc(m.strength):''}</div><div class="med-sub">নিয়ম: ${esc(m.schedule||'—')} ${m.food?' · '+esc(m.food):''}</div><div class="med-meta">${m.kind==='ongoing'?'সময়কাল: চলবে':`মোট কোর্স: ${bn(m.totalDays)} দিন · খেয়েছে: ${bn(qty)} ট্যাবলেট · প্রতিদিন: ${bn(daily)}টি · বাকি: ${remainText(r)}`}<br>${m.note?'নির্দেশনা: '+esc(m.note):''}</div>${m.kind!=='ongoing'?`<div class="progress"><i style="width:${pct}%"></i></div>`:''}${badge}<div class="med-actions"><button class="btn small secondary" data-consume="${m.id}">খাওয়া ট্যাবলেট আপডেট</button><button class="btn small ghost" data-editmed="${m.id}">Edit</button><button class="btn small danger" data-delmed="${m.id}">Delete</button></div></div>`}).join('');
+$('profileContent').innerHTML=`<div class="profile-head">${avatar(p)}<div class="profile-info"><h2>${esc(p.name)}</h2><p>☎ ${esc(p.phone||'—')} · বয়স: ${esc(p.age||'—')}</p><p>${esc(p.address||'ঠিকানা দেওয়া হয়নি')}</p></div></div><div class="photo-actions">${p.photo?`<button class="btn small secondary" data-photo="photo">রোগীর ছবি বড় করে দেখুন</button>`:''}${p.prescription?`<button class="btn small secondary" data-photo="prescription">প্রেসক্রিপশন বড় করে দেখুন</button>`:''}<button class="btn small" id="addMedBtn">＋ ওষুধ যোগ</button></div>${p.note?`<p class="muted">${esc(p.note)}</p>`:''}<div class="rxbox"><div class="rx-title">℞ <span style="font:600 11px system-ui;color:#829087">ওষুধের বিবরণ</span></div>${meds||'<div class="empty">এখনও কোনো ওষুধ যোগ করা হয়নি</div>'}</div>${p.prescription?`<div class="form-card"><h3>প্রেসক্রিপশন</h3><img src="${p.prescription}" style="width:100%;max-height:220px;object-fit:contain;border-radius:12px;cursor:pointer" data-photo="prescription"></div>`:''}<div class="photo-actions"><button class="btn secondary" id="addPrescriptionBtn">＋ প্রেসক্রিপশন ছবি যোগ/পরিবর্তন</button><button class="btn danger" id="deletePatientBtn">রোগী মুছুন</button></div>`;
+$('profileContent').querySelector('#addMedBtn').onclick=()=>medForm(id);
+$('profileContent').querySelector('#editPatientBtn')?.addEventListener('click',()=>patientForm(id));
+$('editPatientBtn').onclick=()=>patientForm(id);
+$('addPrescriptionBtn').onclick=()=>patientForm(id,true);
+$('deletePatientBtn').onclick=()=>{if(confirm('এই রোগী ও তার সব তথ্য Delete Items-এ পাঠাবেন?')){let patient=db.patients.find(x=>x.id===id);if(patient){db.trash.unshift({id:crypto.randomUUID(),type:'patient',item:patient,patientName:patient.name,deletedAt:new Date().toISOString()});db.patients=db.patients.filter(x=>x.id!==id)}currentPatient=null;save();showView('homeView');toast('রোগী Delete Items-এ রাখা হয়েছে')}};
+}
+function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}
+function modal(title,html){$('modalTitle').textContent=title;$('modalBody').innerHTML=html;$('modalBg').classList.add('show')}
+function closeModal(){$('modalBg').classList.remove('show')}
+function fileToData(file,cb){if(!file)return;let fr=new FileReader();fr.onload=()=>{let im=new Image();im.onload=()=>{let c=document.createElement('canvas'),scale=Math.min(1,900/Math.max(im.width,im.height));c.width=im.width*scale;c.height=im.height*scale;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.78))};im.src=fr.result};fr.readAsDataURL(file)}
+function patientForm(id=null,focusPrescription=false){let p=id?db.patients.find(x=>x.id===id):{};modal(id?'রোগীর তথ্য Edit':'নতুন রোগী',`
+<form id="patientForm"><div class="field"><label>রোগীর নাম *</label><input name="name" required value="${esc(p.name||'')}" placeholder="নাম লিখুন"></div><div class="grid2"><div class="field"><label>মোবাইল নম্বর</label><input name="phone" value="${esc(p.phone||'')}" inputmode="tel"></div><div class="field"><label>বয়স</label><input name="age" value="${esc(p.age||'')}" placeholder="বছর"></div></div><div class="field"><label>ঠিকানা</label><textarea name="address">${esc(p.address||'')}</textarea></div><div class="field"><label>নোট</label><textarea name="note">${esc(p.note||'')}</textarea></div><div class="photo-grid"><div class="photo-tile"><img id="photoPrev" src="${p.photo||''}" style="${p.photo?'display:block':''}"><label for="photoFile">📷 রোগীর ছবি নির্বাচন</label><input id="photoFile" type="file" accept="image/*"></div><div class="photo-tile"><img id="presPrev" src="${p.prescription||''}" style="${p.prescription?'display:block':''}"><label for="presFile">📄 প্রেসক্রিপশনের ছবি</label><input id="presFile" type="file" accept="image/*"></div></div><div style="display:flex;justify-content:flex-end;margin-top:16px"><button class="btn">সংরক্ষণ করুন</button></div></form>`);
+let photo=p.photo||'',pres=p.prescription||'';
+$('photoFile').onchange=e=>fileToData(e.target.files[0],v=>{photo=v;$('photoPrev').src=v;$('photoPrev').style.display='block'});
+$('presFile').onchange=e=>fileToData(e.target.files[0],v=>{pres=v;$('presPrev').src=v;$('presPrev').style.display='block'});
+$('patientForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),data={name:f.get('name').trim(),phone:f.get('phone').trim(),age:f.get('age').trim(),address:f.get('address').trim(),note:f.get('note').trim(),photo,prescription:pres};if(id)Object.assign(p,data);else{data.id=crypto.randomUUID();data.meds=[];db.patients.unshift(data);id=data.id}closeModal();save();openPatient(id);toast('রোগীর তথ্য সংরক্ষণ হয়েছে')};
+}
+function medForm(pid,mid=null){let p=db.patients.find(x=>x.id===pid),m=mid?p.meds.find(x=>x.id===mid):{};modal(mid?'ওষুধ Edit':'নতুন ওষুধ যোগ',`
+<form id="medForm"><div class="field"><label>ওষুধের নাম *</label><input name="name" required value="${esc(m.name||'')}" placeholder="যেমন: Disopen"></div><div class="field"><label>শক্তি / Strength</label><input name="strength" value="${esc(m.strength||'')}" placeholder="যেমন: 0.5 mg"></div><div class="field"><label>খাওয়ার নিয়ম (সকাল + দুপুর + রাত)</label><input name="schedule" value="${esc(m.schedule||'')}" placeholder="যেমন: ০+০+১"></div><div class="grid2"><div class="field"><label>প্রতিদিন মোট ট্যাবলেট</label><input name="perDay" type="number" min=".25" step=".25" required value="${m.perDay??1}"></div><div class="field"><label>খাবারের সময়</label><select name="food"><option value="">নির্বাচন করুন</option><option ${m.food==='খাবারের আগে'?'selected':''}>খাবারের আগে</option><option ${m.food==='খাবারের পরে'?'selected':''}>খাবারের পরে</option><option ${m.food==='খাবারের সাথে'?'selected':''}>খাবারের সাথে</option><option ${m.food==='নির্দেশনা অনুযায়ী'?'selected':''}>নির্দেশনা অনুযায়ী</option></select></div></div><div class="field"><label>ওষুধের ধরন</label><select name="kind" id="medKind"><option value="course" ${m.kind!=='ongoing'?'selected':''}>নির্দিষ্ট দিনের কোর্স</option><option value="ongoing" ${m.kind==='ongoing'?'selected':''}>চলবে</option></select></div><div id="courseFields"><div class="grid2"><div class="field"><label>মোট কোর্স (দিন)</label><input name="totalDays" type="number" min="1" value="${m.totalDays??60}"></div><div class="field"><label>এ পর্যন্ত খেয়েছে (ট্যাবলেট)</label><input name="consumedTabs" type="number" min="0" step=".25" value="${m.consumedTabs??0}"></div></div><p class="muted">বাকি দিন = মোট কোর্সের দিন − (খাওয়া ট্যাবলেট ÷ প্রতিদিনের ট্যাবলেট)। উদাহরণ: ৬০ দিনের কোর্সে ১টি করে খেলে ১০টি খাওয়ার পর ৫০ দিন বাকি।</p></div><div class="field"><label>অতিরিক্ত নির্দেশনা</label><textarea name="note">${esc(m.note||'')}</textarea></div><div style="display:flex;justify-content:flex-end"><button class="btn" type="submit">ওষুধ সংরক্ষণ</button></div></form>`);
+let toggle=()=>{$('courseFields').style.display=$('medKind').value==='ongoing'?'none':'block'};$('medKind').onchange=toggle;toggle();
+$('medForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ e.stopPropagation();
+ const form=e.currentTarget,btn=form.querySelector('button[type="submit"]');
+ if(btn){btn.disabled=true;btn.textContent='সংরক্ষণ হচ্ছে…'}
+ try{
+  const scheduleInput=form.querySelector('input[name="schedule"]');
+  const scheduleValue=String(scheduleInput ? scheduleInput.value : '').trim();
+  const f=new FormData(form),kind=String(f.get('kind')||'course');
+  const name=String(f.get('name')||'').trim(),perDay=Number(f.get('perDay'));
+  if(!name)throw new Error('ওষুধের নাম লিখুন।');
+  if(!Number.isFinite(perDay)||perDay<=0)throw new Error('প্রতিদিন মোট ট্যাবলেট সঠিকভাবে লিখুন।');
+  const patient=db.patients.find(x=>String(x.id)===String(pid));
+  if(!patient)throw new Error('রোগীর তথ্য পাওয়া যায়নি। পেজ Refresh করে আবার চেষ্টা করুন।');
+  if(!Array.isArray(patient.meds))patient.meds=[];
+  const data={
+   id:mid||('med-'+Date.now()+'-'+Math.random().toString(36).slice(2,8)),
+   name,
+   strength:String(f.get('strength')||'').trim(),
+   schedule:scheduleValue,
+   perDay,
+   food:String(f.get('food')||''),
+   kind,
+   totalDays:kind==='ongoing'?0:Math.max(1,Number(f.get('totalDays'))||1),
+   consumedTabs:kind==='ongoing'?0:Math.max(0,Number(f.get('consumedTabs'))||0),
+   note:String(f.get('note')||'').trim()
+  };
+  if(mid){
+   const index=patient.meds.findIndex(x=>String(x.id)===String(mid));
+   if(index<0)throw new Error('ওষুধটি তালিকায় পাওয়া যায়নি। পেজ Refresh করে আবার চেষ্টা করুন।');
+   patient.meds[index]={...patient.meds[index],...data};
+  }else{
+   patient.meds.push(data);
+  }
+  // Persist first. Only close the form after the browser confirms storage succeeded.
+  localStorage.setItem(KEY,JSON.stringify(db));
+  closeModal();
+  try{renderAll();openPatient(pid)}catch(renderError){console.error(renderError)}
+  toast('ওষুধ সংরক্ষণ হয়েছে');
+ }catch(err){
+  if(btn){btn.disabled=false;btn.textContent='ওষুধ সংরক্ষণ'}
+  toast(err.message||'সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।');
+  console.error(err);
+ }
+});
+}
+function updateConsumed(pid,mid){let p=db.patients.find(x=>x.id===pid),m=p.meds.find(x=>x.id===mid);modal('খাওয়া ট্যাবলেট আপডেট',`<form id="consumeForm"><div class="field"><label>এ পর্যন্ত মোট কতটি ট্যাবলেট খেয়েছে?</label><input name="qty" type="number" min="0" step=".25" value="${m.consumedTabs||0}"></div><p class="muted">প্রতিদিন ${bn(m.perDay)}টি হিসেবে বাকি থাকবে ${remainText(dayCount(m))} দিন (বর্তমান হিসাব)।</p><button class="btn">হিসাব আপডেট</button></form>`);$('consumeForm').onsubmit=e=>{e.preventDefault();m.consumedTabs=Number(new FormData(e.target).get('qty'))||0;closeModal();save();openPatient(pid);toast('ওষুধের হিসাব আপডেট হয়েছে')}}
+function showFilter(f){currentFilter=f;let titles={all:'সকল রোগী',ongoing:'চলবে ওষুধ',tomorrow:'আগামীকাল ওষুধ শেষ',ended:'শেষ হয়েছে'};$('listTitle').textContent=titles[f];showView('homeView');renderList('homePatients',f,$('homeSearch').value)}
+function renderReminder(f){let rows=[];db.patients.forEach(p=>(p.meds||[]).forEach(m=>{if(f==='all'||medStatus(m)===f)rows.push({p,m})}));$('reminderContent').innerHTML=rows.length?rows.map(({p,m})=>`<div class="patient" data-open="${p.id}"><div class="patient-main"><strong>${esc(p.name)} — ${esc(m.name)}</strong><small>${esc(m.strength||'')} · ${esc(m.schedule||'')}</small><div class="med-meta">${m.kind==='ongoing'?'চলবে':`বাকি ${remainText(dayCount(m))}`}</div></div><span class="chev">›</span></div>`).join(''):'<div class="empty">এই তালিকায় কোনো ওষুধ নেই</div>'}
+function renderTrash(){
+ let list=db.trash||[];
+ $('trashCount').textContent=list.length?'('+bn(list.length)+')':'';
+ $('trashActions').style.display=list.length?'block':'none';
+ if(!list.length){$('trashContent').innerHTML='<div class="empty">Delete Items খালি আছে</div>';return}
+ $('trashSelectAll').checked=false;
+ $('trashContent').innerHTML=list.map(t=>{
+   let isP=t.type==='patient';
+   let title=isP?(t.item.name||'নামহীন রোগী'):(t.item.name||'নামহীন ওষুধ');
+   let detail=isP?('রোগীর প্রোফাইল · '+(t.item.phone||'মোবাইল নেই')):('ওষুধ · রোগী: '+(t.patientName||'—')+' · '+(t.item.strength||''));
+   return `<div class="patient" style="align-items:flex-start;cursor:default">
+    <input type="checkbox" class="trash-check" value="${esc(t.id)}" aria-label="Select ${esc(title)}" style="width:19px;height:19px;margin-top:12px;flex:none">
+    <div class="avatar">${isP?'♙':'℞'}</div>
+    <div class="patient-main"><strong>${esc(title)}</strong><small>${esc(detail)}</small><small>Delete তারিখ: ${dateStr(t.deletedAt)}</small>
+    <div class="med-actions" style="justify-content:flex-start">
+      <button class="btn small secondary" data-restore="${esc(t.id)}">↶ Restore</button>
+      <button class="btn small danger" data-purge="${esc(t.id)}">Permanently Delete</button>
+    </div></div></div>`;
+ }).join('');
+}
+function restoreTrash(id){
+ let t=db.trash.find(x=>x.id===id);if(!t)return;
+ if(t.type==='patient'){
+   if(db.patients.some(p=>p.id===t.item.id)){alert('এই রোগীর প্রোফাইল ইতিমধ্যে তালিকায় আছে।');return}
+   db.patients.unshift(t.item);
+ }else{
+   let p=db.patients.find(x=>x.id===t.patientId);
+   if(!p){alert('এই ওষুধের রোগীর প্রোফাইল পাওয়া যাচ্ছে না। আগে রোগীর প্রোফাইল Restore করুন।');return}
+   if(!Array.isArray(p.meds))p.meds=[];
+   if(p.meds.some(m=>m.id===t.item.id)){alert('এই ওষুধটি ইতিমধ্যে রোগীর প্রোফাইলে আছে।');return}
+   p.meds.unshift(t.item);
+ }
+ db.trash=db.trash.filter(x=>x.id!==id);save();renderTrash();toast('Restore সম্পন্ন হয়েছে');
+}
+function purgeTrash(id){
+ if(!confirm('স্থায়ীভাবে Delete করবেন? এটি আর Restore করা যাবে না।'))return;
+ db.trash=db.trash.filter(x=>x.id!==id);save();renderTrash();toast('স্থায়ীভাবে Delete করা হয়েছে');
+}
+function selectedTrashIds(){return [...document.querySelectorAll('.trash-check:checked')].map(x=>x.value)}
+function restoreSelectedTrash(){
+ let ids=selectedTrashIds();if(!ids.length){toast('আগে আইটেম Select করুন');return}
+ ids.forEach(id=>restoreTrash(id));renderTrash();
+}
+function purgeSelectedTrash(){
+ let ids=selectedTrashIds();if(!ids.length){toast('আগে আইটেম Select করুন');return}
+ if(!confirm('Select করা আইটেমগুলো স্থায়ীভাবে Delete করবেন? আর Restore করা যাবে না।'))return;
+ db.trash=db.trash.filter(t=>!ids.includes(t.id));save();renderTrash();toast('Selected আইটেম স্থায়ীভাবে Delete হয়েছে');
+}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='dipto-medical-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(file){let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.patients))throw 0;if(confirm('বর্তমান তথ্যের জায়গায় ব্যাকআপের তথ্য বসাবেন?')){if(!Array.isArray(d.trash))d.trash=db.trash||[];db=d;save();toast('ব্যাকআপ ফিরিয়ে আনা হয়েছে')}}catch(e){alert('এই ব্যাকআপ ফাইলটি সঠিক নয়')}};r.readAsText(file)}
+function back(){if($('modalBg').classList.contains('show')){closeModal();return}if($('lightbox').classList.contains('show')){$('lightbox').classList.remove('show');return}if($('trashView').classList.contains('active')){showView('settingsView');return}if($('profileView').classList.contains('active')||$('remindersView').classList.contains('active')){showView('homeView');return}showView('homeView')}
+document.querySelectorAll('.nav[data-view]').forEach(n=>n.onclick=()=>showView(n.dataset.view));
+$('navAdd').onclick=()=>patientForm();$('addPatientTop').onclick=()=>patientForm();$('addPatient2').onclick=()=>patientForm();
+$('homeSearch').oninput=()=>renderList('homePatients',currentFilter,$('homeSearch').value);$('patientSearch').oninput=()=>renderList('allPatients','all',$('patientSearch').value);
+document.querySelectorAll('.stat').forEach(s=>s.onclick=()=>{let f=s.dataset.filter;showFilter(f);$('reminderTitle').textContent=({all:'সকল রোগী',ongoing:'চলবে ওষুধ',tomorrow:'আগামীকাল ওষুধ শেষ',ended:'শেষ হয়েছে'})[f];renderReminder(f);showView('remindersView')});
+$('profileBack').onclick=back;$('reminderBack').onclick=back;$('trashBack').onclick=()=>showView('settingsView');$('openTrashBtn').onclick=()=>{renderTrash();showView('trashView')};$('restoreSelected').onclick=restoreSelectedTrash;$('deleteSelected').onclick=purgeSelectedTrash;$('trashSelectAll').onchange=e=>document.querySelectorAll('.trash-check').forEach(c=>c.checked=e.target.checked);$('modalClose').onclick=closeModal;$('modalBg').onclick=e=>{if(e.target===$('modalBg'))closeModal()};
+$('backupBtn').onclick=exportData;$('exportBtn').onclick=exportData;$('importFile').onchange=e=>{if(e.target.files[0])importData(e.target.files[0]);e.target.value=''};
+$('installSettings').onclick=()=>{if(deferredInstall)deferredInstall.prompt();else toast('ব্রাউজারের মেনু থেকে Add to Home screen চেষ্টা করুন')};
+document.body.addEventListener('click',e=>{let open=e.target.closest('[data-open]');if(open){openPatient(open.dataset.open);return}let photo=e.target.closest('[data-photo]');if(photo){let p=db.patients.find(x=>x.id===currentPatient);openPhoto(p[photo.dataset.photo]);return}let edit=e.target.closest('[data-editmed]');if(edit){medForm(currentPatient,edit.dataset.editmed);return}let del=e.target.closest('[data-delmed]');if(del){if(confirm('এই ওষুধটি Delete Items-এ পাঠাবেন?')){let p=db.patients.find(x=>x.id===currentPatient);let med=p.meds.find(m=>m.id===del.dataset.delmed);if(med){db.trash.unshift({id:crypto.randomUUID(),type:'medicine',item:med,patientId:p.id,patientName:p.name,deletedAt:new Date().toISOString()});p.meds=p.meds.filter(m=>m.id!==del.dataset.delmed);save();toast('ওষুধ Delete Items-এ রাখা হয়েছে')}}return}let con=e.target.closest('[data-consume]');if(con){updateConsumed(currentPatient,con.dataset.consume);return}let restore=e.target.closest('[data-restore]');if(restore){restoreTrash(restore.dataset.restore);return}let purge=e.target.closest('[data-purge]');if(purge){purgeTrash(purge.dataset.purge);return}});
+$('lightClose').onclick=()=>$('lightbox').classList.remove('show');
+window.addEventListener('popstate',()=>{if($('profileView').classList.contains('active'))showView('homeView');else if($('remindersView').classList.contains('active'))showView('homeView')});
+window.addEventListener('keydown',e=>{if(e.key==='Escape')back()});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('installBtn').hidden=false});
+$('installBtn').onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('installBtn').hidden=true}};
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+renderAll();
+</script>
+</body></html>
